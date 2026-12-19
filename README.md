@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" alt="SEATS" width="200">
 
-<h1>Stage-adaptive Token Selection for Efficient Omni-modal LLMs</h1>
+<h1>Stage-adaptive Token Selection for Efficient Omni-modal LLMs (ICLR 2027)</h1>
 
 <div align="center">
   <a href="https://arxiv.org/abs/2605.20035"><img src="https://img.shields.io/static/v1?label=arXiv&message=Paper&color=red&logo=arxiv"></a> &ensp;
@@ -37,6 +37,7 @@
 
 
 ## 📢 News
+- **[2026/12/17]** SEATS has been accepted to **ICLR 2027**!
 - **[2026/10/11]** 🚀 Updated SEATS code to align with the latest paper, added [DASH](https://github.com/xxayt/SEATS#baselines) baseline, and integrated AVUT benchmark.
 - **[2026/09/27]** 📄 Updated paper on [arXiv](https://arxiv.org/abs/2605.20035) with model-agnostic block boundaries, simplified TRR decay schedule, and experiments extended to three om-LLMs and six benchmarks.
 - **[2026/07/12]** 🚀 Released SEATS code for **Qwen3-Omni-30B**, with baselines and evaluation scripts.
@@ -199,11 +200,11 @@ This implementation relies on resources from [Qwen2.5-Omni](https://github.com/Q
 If you find this work useful, please consider citing:
 
 ```bibtex
-@article{xin2026seats,
-  title={Stage-adaptive Token Selection for Efficient Omni-modal LLMs},
+@inproceedings{xin2027seats,
+  title={Stage-adaptive Token Selection for Efficient Omni-modal {LLMs}},
   author={Xin, Zijie and Yang, Jie and Zhao, Ruixiang and Wang, Tianyi and Rao, Fengyun and Lyu, Jing and Li, Xirong},
-  journal={arXiv preprint arXiv:2605.20035},
-  year={2026}
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
 }
 ```
 
