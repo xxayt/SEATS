@@ -37,7 +37,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="static/css/index.css?v=20261012as" />
+    <link rel="stylesheet" href="static/css/index.css?v=20261220d" />
     <script defer src="static/js/index.js?v=20261012h"></script>
   </head>
   <body>
@@ -78,131 +78,160 @@
       <section class="hero shell" aria-labelledby="paper-title">
         <div class="hero-copy">
           <h1 id="paper-title">
-            Stage-adaptive <em>Token Selection</em> for Efficient Omni-modal
-            LLMs
+            Stage-adaptive<br />
+            <em>Token Selection</em> for<br />
+            Efficient Omni-modal LLMs
           </h1>
+          <div class="venue">ICLR 2027</div>
           <p class="hero-deck">
             Progressively reduce visual and audio tokens while preserving text tokens.
           </p>
           <div class="hero-actions">
-            <a
-              class="button primary"
-              href="https://arxiv.org/pdf/2605.20035"
-              target="_blank"
-              rel="noopener"
-              >Paper <span aria-hidden="true">↗</span></a
-            ><a
-              class="button primary"
-              href="https://github.com/xxayt/SEATS"
-              target="_blank"
-              rel="noopener"
-              >Code <span aria-hidden="true">↗</span></a
-            >
+            <a class="button primary" href="https://arxiv.org/pdf/2605.20035" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11zM14 2.5v6h6M8 12h8M8 16h6"/>
+              </svg>
+              Paper
+            </a>
+            <a class="button" href="https://github.com/xxayt/SEATS" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.09 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.26.45-2.3 1.19-3.11-.12-.3-.51-1.48.11-3.07 0 0 .97-.31 3.19 1.19a11.2 11.2 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.59.24 2.77.12 3.07.74.81 1.19 1.85 1.19 3.11 0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.14v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+              </svg>
+              Code
+            </a>
+            <a class="button" href="https://huggingface.co/collections/xxayt/seats" target="_blank" rel="noopener">
+              <img src="static/images/huggingface.svg" width="21" height="20" alt="" />
+              Hugging Face
+            </a>
           </div>
         </div>
-        <div
-          class="hero-art"
-          aria-label="Conceptual illustration: visual and audio tokens are progressively reduced while text tokens remain"
-        >
-          <div class="flow-guide" aria-hidden="true">
-            <span>Pre-LLM</span><span>Inner-LLM</span>
-          </div>
-          <div class="token-flow" aria-hidden="true">
-            <div class="token-column">
-              <div class="token-grid">
-                <i class="token audio" style="--i: 0; --c: 0"></i
-                ><i class="token visual" style="--i: 1; --c: 0"></i
-                ><i class="token visual" style="--i: 2; --c: 0"></i
-                ><i class="token audio" style="--i: 3; --c: 0"></i
-                ><i class="token visual" style="--i: 4; --c: 0"></i
-                ><i class="token visual" style="--i: 5; --c: 0"></i
-                ><i class="token audio" style="--i: 6; --c: 0"></i
-                ><i class="token visual" style="--i: 7; --c: 0"></i
-                ><i class="token visual" style="--i: 8; --c: 0"></i
-                ><i class="token audio" style="--i: 9; --c: 0"></i
-                ><i class="token visual" style="--i: 10; --c: 0"></i
-                ><i class="token visual" style="--i: 11; --c: 0"></i
-                ><i class="token audio" style="--i: 12; --c: 0"></i
-                ><i class="token visual" style="--i: 13; --c: 0"></i
-                ><i class="token visual" style="--i: 14; --c: 0"></i
-                ><i class="token audio" style="--i: 15; --c: 0"></i
-                ><i class="token visual" style="--i: 16; --c: 0"></i
-                ><i class="token visual" style="--i: 17; --c: 0"></i
-                ><i class="token audio" style="--i: 18; --c: 0"></i
-                ><i class="token visual" style="--i: 19; --c: 0"></i
-                ><i class="token visual" style="--i: 20; --c: 0"></i
-                ><i class="token audio" style="--i: 21; --c: 0"></i
-                ><i class="token visual" style="--i: 22; --c: 0"></i
-                ><i class="token visual" style="--i: 23; --c: 0"></i
-                ><i class="token audio" style="--i: 24; --c: 0"></i
-                ><i class="token visual" style="--i: 25; --c: 0"></i
-                ><i class="token visual" style="--i: 26; --c: 0"></i
-                ><i class="token text-token"></i
-                ><i class="token text-token"></i
-                ><i class="token text-token"></i>
-              </div>
-              <span>Input</span>
-            </div>
-            <div class="token-column">
-              <div class="token-grid">
-                <i class="token audio" style="--i: 0; --c: 1"></i
-                ><i class="token visual" style="--i: 1; --c: 1"></i
-                ><i class="token visual" style="--i: 2; --c: 1"></i
-                ><i class="token audio" style="--i: 3; --c: 1"></i
-                ><i class="token visual" style="--i: 4; --c: 1"></i
-                ><i class="token visual" style="--i: 5; --c: 1"></i
-                ><i class="token audio" style="--i: 6; --c: 1"></i
-                ><i class="token visual" style="--i: 7; --c: 1"></i
-                ><i class="token visual" style="--i: 8; --c: 1"></i
-                ><i class="token audio" style="--i: 9; --c: 1"></i
-                ><i class="token visual" style="--i: 10; --c: 1"></i
-                ><i class="token visual" style="--i: 11; --c: 1"></i
-                ><i class="token audio" style="--i: 12; --c: 1"></i
-                ><i class="token visual" style="--i: 13; --c: 1"></i
-                ><i class="token visual" style="--i: 14; --c: 1"></i
-                ><i class="token audio" style="--i: 15; --c: 1"></i
-                ><i class="token visual" style="--i: 16; --c: 1"></i
-                ><i class="token visual" style="--i: 17; --c: 1"></i
-                ><i class="token audio" style="--i: 18; --c: 1"></i
-                ><i class="token visual" style="--i: 19; --c: 1"></i
-                ><i class="token visual" style="--i: 20; --c: 1"></i
-                ><i class="token text-token"></i
-                ><i class="token text-token"></i
-                ><i class="token text-token"></i>
-              </div>
-              <span>Shallow</span>
-            </div>
-            <div class="token-column">
-              <div class="token-grid">
-                <i class="token audio" style="--i: 0; --c: 2"></i
-                ><i class="token visual" style="--i: 1; --c: 2"></i
-                ><i class="token visual" style="--i: 2; --c: 2"></i
-                ><i class="token audio" style="--i: 3; --c: 2"></i
-                ><i class="token visual" style="--i: 4; --c: 2"></i
-                ><i class="token visual" style="--i: 5; --c: 2"></i
-                ><i class="token audio" style="--i: 6; --c: 2"></i
-                ><i class="token visual" style="--i: 7; --c: 2"></i
-                ><i class="token visual" style="--i: 8; --c: 2"></i
-                ><i class="token text-token"></i
-                ><i class="token text-token"></i
-                ><i class="token text-token"></i>
-              </div>
-              <span>Middle</span>
-            </div>
-            <div class="token-column">
-              <div class="token-grid">
-                <i class="token text-token"></i><i class="token text-token"></i
-                ><i class="token text-token"></i>
-              </div>
-              <span>Late</span>
-            </div>
-          </div>
-          <div class="flow-foot">
-            <div class="token-legend">
-              <span><i class="visual"></i>Visual</span
-              ><span><i class="audio"></i>Audio</span
-              ><span><i class="text-token"></i>Text</span>
-            </div>
+        <div class="hero-art" role="img" aria-label="Three example windows each start with six visual and four audio tokens. The selected visual and audio counts are 5 and 4, 6 and 2, 5 and 2 in shallow layers, then 1 and 3, 4 and 1, 2 and 1 in middle layers. Only text tokens remain in late layers.">
+          <svg viewBox="0 0 640 396" aria-hidden="true">
+            <defs>
+              <linearGradient id="glaze" x2="0.85" y2="1">
+                <stop stop-color="white" stop-opacity=".35"/>
+                <stop offset="1" stop-color="white" stop-opacity="0"/>
+              </linearGradient>
+              <g id="tile">
+                <path d="M1 2 5 6V21L1 17Z" fill="currentColor"/>
+                <rect width="16" height="19" rx="2.5" fill="currentColor"/>
+                <rect width="16" height="19" rx="2.5" fill="#151333" opacity=".18"/>
+                <rect x="3" y="3" width="16" height="19" rx="2.5" fill="currentColor"/>
+                <rect x="3" y="3" width="16" height="19" rx="2.5" fill="url(#glaze)"/>
+              </g>
+              <g id="tokens-2">
+                <use href="#tile"/>
+                <use href="#tile" x="20" opacity=".87"/>
+              </g>
+              <g id="tokens-3">
+                <use href="#tokens-2"/>
+                <use href="#tile" x="40"/>
+              </g>
+              <g id="tokens-4">
+                <use href="#tokens-3"/>
+                <use href="#tile" x="60" opacity=".87"/>
+              </g>
+              <g id="tokens-5">
+                <use href="#tokens-4"/>
+                <use href="#tile" x="80"/>
+              </g>
+              <g id="tokens-6">
+                <use href="#tokens-5"/>
+                <use href="#tile" x="100" opacity=".87"/>
+              </g>
+              <!-- 每个窗口先排视频、后排音频，数量仅为示例。 -->
+              <g id="input-window">
+                <use href="#tokens-6" class="visual" x="-60"/>
+                <use href="#tokens-4" class="audio" x="-40" y="24"/>
+              </g>
+              <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="448" x2="515">
+                <stop stop-color="white"/>
+                <stop offset="1" stop-color="white" stop-opacity="0"/>
+              </linearGradient>
+              <mask id="pruning">
+                <rect width="520" height="320" fill="url(#fade)"/>
+              </mask>
+              <g id="streams" fill="none">
+                <g mask="url(#pruning)">
+                  <path class="visual" d="M116 67C148 67 178 117 210 117 M270 88C302 88 338 143 374 143 M374 147H515
+                    M116 73C148 73 178 123 210 123 M270 94C302 94 338 149 374 149
+                    M116 79C148 79 178 129 210 129 M270 100C302 100 338 155 374 155"/>
+                  <path class="audio" d="M106 96C152 96 170 137 216 137 M264 117C314 117 366 131 394 136 M434 116H515
+                    M106 103C152 103 170 144 216 144 M264 124C314 124 366 138 394 143 M434 123H515"/>
+                  <path class="visual" d="M116 137C148 137 168 178 200 178 M280 141C315 141 330 179 370 179 M424 160H515
+                    M116 143C148 143 168 184 200 184 M280 147C315 147 330 185 370 185 M424 165H515
+                    M116 149C148 149 168 190 200 190 M280 153C315 153 330 191 370 191 M424 170H515"/>
+                  <path class="audio" d="M106 166C152 166 185 190 231 190 M249 181C328 181 353 215 444 151 M444 155H515
+                    M106 173C152 173 185 197 231 197 M249 188C328 188 353 222 444 158"/>
+                  <path class="visual" d="M116 207C148 207 178 232 210 232 M270 204C306 204 345 218 384 218 M405 209H515
+                    M116 213C148 213 178 238 210 238 M270 210C306 210 345 224 384 224 M405 215H515
+                    M116 219C148 219 178 244 210 244 M270 216C306 216 345 230 384 230"/>
+                  <path class="audio" d="M106 236C152 236 185 249 231 249 M249 240C319 240 358 247 424 202 M424 205H515
+                    M106 243C152 243 185 256 231 256 M249 247C319 247 358 254 424 209"/>
+                </g>
+                <path class="text-token" d="M106 281C151 281 165 290 210 290 M270 262C315 262 329 264 374 264 M434 236C479 236 493 199 538 199
+                  M106 287C151 287 165 296 210 296 M270 268C315 268 329 270 374 270 M434 242C479 242 493 205 538 205
+                  M106 293C151 293 165 302 210 302 M270 274C315 274 329 276 374 276 M434 248C479 248 493 211 538 211"/>
+              </g>
+            </defs>
+            <g class="flow-guide">
+              <path d="M17 18h17m82 0h17M181 18h173m105 0h166"/>
+              <text x="75" y="23">Pre-LLM</text>
+              <text x="406" y="23">Inner-LLM</text>
+            </g>
+            <use href="#streams" stroke-opacity=".37"/>
+            <use href="#streams" class="flow-pulse"/>
+            <g class="guides">
+              <path d="M76 320v23M240 301v42M404 275v68M568 210v133"/>
+            </g>
+            <g transform="translate(76 80) skewY(-25)">
+              <use href="#input-window"/>
+              <use href="#input-window" y="70"/>
+              <use href="#input-window" y="140"/>
+              <use href="#tokens-5" class="text-token" x="-50" y="210"/>
+            </g>
+            <g transform="translate(240 97) skewY(-25)">
+              <g>
+                <use href="#tokens-5" class="visual" x="-50"/>
+                <use href="#tokens-4" class="audio" x="-40" y="24"/>
+              </g>
+              <g transform="translate(0 58)">
+                <use href="#tokens-6" class="visual" x="-60"/>
+                <use href="#tokens-2" class="audio" x="-20" y="24"/>
+              </g>
+              <g transform="translate(0 116)">
+                <use href="#tokens-5" class="visual" x="-50"/>
+                <use href="#tokens-2" class="audio" x="-20" y="24"/>
+              </g>
+              <use href="#tokens-5" class="text-token" x="-50" y="174"/>
+            </g>
+            <g transform="translate(404 122) skewY(-25)">
+              <g>
+                <use href="#tile" class="visual" x="-40"/>
+                <use href="#tokens-3" class="audio" x="-20"/>
+              </g>
+              <g transform="translate(0 41)">
+                <use href="#tokens-4" class="visual" x="-50"/>
+                <use href="#tile" class="audio" x="30"/>
+              </g>
+              <g transform="translate(0 82)">
+                <use href="#tokens-2" class="visual" x="-30"/>
+                <use href="#tile" class="audio" x="10"/>
+              </g>
+              <use href="#tokens-5" class="text-token" x="-50" y="123"/>
+            </g>
+            <use href="#tokens-5" class="text-token" transform="translate(518 203) skewY(-25)"/>
+            <g class="flow-labels">
+              <text x="76" y="367">Input</text>
+              <text x="240" y="367">Shallow</text>
+              <text x="404" y="367">Middle</text>
+              <text x="568" y="367">Late</text>
+            </g>
+          </svg>
+          <div class="token-legend">
+            <span class="visual">Visual</span>
+            <span class="audio">Audio</span>
+            <span class="text-token">Text</span>
           </div>
         </div>
         <div class="author-panel">
@@ -276,10 +305,14 @@
         <div class="section-heading reveal">
           <span class="eyebrow">1 / Idea</span>
           <h2>Every token has <em>its moment.</em></h2>
+          <p class="aside-note">
+            SEATS allocates the token budget across layers, temporal windows,
+            and modalities.
+          </p>
         </div>
         <div class="overview-grid reveal">
           <div class="tldr">
-            <span class="eyebrow">TL;DR</span>
+            <span class="eyebrow">Summary</span>
             <p>
               We propose <b>SEATS</b>, a training-free,
               <u>s</u>tag<u>e</u>-<u>a</u>daptive <u>t</u>oken <u>s</u>election
@@ -339,10 +372,6 @@
                 </p>
               </div>
             </details>
-            <p class="aside-note">
-              SEATS allocates the token budget across layers, temporal windows,
-              and modalities.
-            </p>
           </div>
         </div>
         <div class="teaser-panel reveal">
@@ -401,8 +430,8 @@
             <div class="observation-figure reveal" data-tabs data-slide-tabs>
               <div class="tab-bar compact-tabs observation-tabs" role="tablist" aria-label="Observation datasets">
                 <button role="tab" id="observation-tab-0" aria-controls="observation-0" aria-selected="true" tabindex="0">WorldSense</button>
-                <button role="tab" id="observation-tab-1" aria-controls="observation-1" aria-selected="false" tabindex="-1">Daily-Omni (Short Videos)</button>
-                <button role="tab" id="observation-tab-2" aria-controls="observation-2" aria-selected="false" tabindex="-1">Video-MME Long (Long Videos)</button>
+                <button role="tab" id="observation-tab-1" aria-controls="observation-1" aria-selected="false" tabindex="-1">Daily-Omni (short videos)</button>
+                <button role="tab" id="observation-tab-2" aria-controls="observation-2" aria-selected="false" tabindex="-1">Video-MME Long (long videos)</button>
               </div>
               <div class="observation-panels">
                 <div role="tabpanel" id="observation-0" aria-labelledby="observation-tab-0" tabindex="0">
@@ -463,7 +492,7 @@
                 aria-selected="true"
                 tabindex="0"
               >
-                <span>1</span>Pre-LLM Token Selection</button
+                <span>1</span>Pre-LLM token selection</button
               ><button
                 class="stage-tab"
                 role="tab"
@@ -472,7 +501,7 @@
                 aria-selected="false"
                 tabindex="-1"
               >
-                <span>2</span>Inner-LLM Token Selection</button
+                <span>2</span>Inner-LLM token selection</button
               ><button
                 class="stage-tab"
                 role="tab"
@@ -481,7 +510,7 @@
                 aria-selected="false"
                 tabindex="-1"
               >
-                <span>3</span>Late Removal
+                <span>3</span>Late removal
               </button>
             </div>
             <div class="stage-detail">
@@ -493,7 +522,7 @@
               >
                 <div class="stage-heading">
                   <span class="eyebrow">Stage 1</span>
-                  <h3>Pre-LLM Token Selection</h3>
+                  <h3>Pre-LLM token selection</h3>
                 </div>
                 <p>
                   Extends DivPrune to each temporal window and modality with
@@ -511,7 +540,7 @@
               >
                 <div class="stage-heading">
                   <span class="eyebrow">Stage 2</span>
-                  <h3>Inner-LLM Token Selection</h3>
+                  <h3>Inner-LLM token selection</h3>
                 </div>
                 <p>
                   Retains all tokens from Stage I in shallow layers, then
@@ -531,7 +560,7 @@
               >
                 <div class="stage-heading">
                   <span class="eyebrow">Stage 3</span>
-                  <h3>Late Removal</h3>
+                  <h3>Late removal</h3>
                 </div>
                 <p>
                   Removes all remaining non-textual tokens in late layers, where
@@ -746,7 +775,7 @@
         id="citation"
       >
         <div>
-          <span class="eyebrow">5 / Build On This Work</span>
+          <span class="eyebrow">5 / Build on this work</span>
           <p>
             If this work is useful to your research,<br />please consider citing
             SEATS.
@@ -766,11 +795,11 @@
               Copy citation <span aria-hidden="true">⧉</span>
             </button>
           </div>
-          <pre><code id="bibtex-content">@article{xin2025seats,
-  title={Stage-adaptive Token Selection for Efficient Omni-modal LLMs},
-  author={Xin, Zijie and Yang, Jie and Zhao, Ruixiang and Wang, Tianyi and Rao, Fengyun and LYU, Jing and Li, Xirong},
-  journal={arXiv preprint arXiv:2605.20035},
-  year={2025}
+          <pre><code id="bibtex-content">@inproceedings{xin2027seats,
+  title={Stage-adaptive Token Selection for Efficient Omni-modal {LLMs}},
+  author={Xin, Zijie and Yang, Jie and Zhao, Ruixiang and Wang, Tianyi and Rao, Fengyun and Lyu, Jing and Li, Xirong},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
 }</code></pre>
           <span id="copy-status" class="sr-only" role="status"></span>
         </div>

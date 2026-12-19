@@ -22,10 +22,10 @@ This work is licensed under a <a rel="license" href="http://creativecommons.org/
 ## Citation
 Don't forget to cite this source if it proves useful in your research!
 ```bibtex
-@article{xin2025seats,
-  title={Stage-adaptive Token Selection for Efficient Omni-modal LLMs},
-  author={Xin, Zijie and Yang, Jie and Zhao, Ruixiang and Wang, Tianyi and Rao, Fengyun and LYU, Jing and Li, Xirong},
-  journal={arXiv preprint arXiv:2605.20035},
-  year={2025}
+@inproceedings{xin2027seats,
+  title={Stage-adaptive Token Selection for Efficient Omni-modal {LLMs}},
+  author={Xin, Zijie and Yang, Jie and Zhao, Ruixiang and Wang, Tianyi and Rao, Fengyun and Lyu, Jing and Li, Xirong},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
 }
 ```
