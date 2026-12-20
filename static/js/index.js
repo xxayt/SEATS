@@ -8,11 +8,9 @@ const themeButton = document.querySelector("#theme-toggle");
 // 应用配色并更新切换按钮的说明。
 function applyTheme(dark) {
   body.classList.toggle("dark-mode", dark);
-  themeButton.setAttribute(
-    "aria-label",
-    dark ? "Switch to light theme" : "Switch to dark theme",
-  );
-  themeButton.title = dark ? "Switch to light theme" : "Switch to dark theme";
+  const label = dark ? "Switch to light theme" : "Switch to dark theme";
+  themeButton.setAttribute("aria-label", label);
+  themeButton.title = label;
 }
 applyTheme(localStorage.getItem("seats-theme") === "dark");
 // 切换并记住用户选择的配色。
@@ -29,85 +27,84 @@ function applyMotion() {
 applyMotion();
 reducedMotion.addEventListener("change", applyMotion);
 
-const slideStates = new WeakMap();
+// 每组标签独立管理当前面板和动画期间的最后一次选择。
+function initTabs(group) {
+  const tabs = [...group.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+  const vertical = group.querySelector('[role="tablist"]').getAttribute("aria-orientation") === "vertical";
+  const slide = group.hasAttribute("data-slide-tabs");
+  let current = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+  let sliding = false;
+  let queued = null;
 
-// 在独立标签组内切换内容，并同步键盘焦点状态。
-function activateTab(tab, tabs) {
-  const slideGroup = tab.closest("[data-slide-tabs]");
-  const slideState = slideGroup && slideStates.get(slideGroup);
-  if (slideState?.sliding) {
-    slideState.queued = { tab, tabs };
-    return;
-  }
-  const previousIndex = tabs.findIndex(
-    (item) => item.getAttribute("aria-selected") === "true",
-  );
-  const nextIndex = tabs.indexOf(tab);
-  tabs.forEach((item) => {
-    const selected = item === tab;
-    item.setAttribute("aria-selected", String(selected));
-    item.tabIndex = selected ? 0 : -1;
-    document.getElementById(item.getAttribute("aria-controls")).hidden =
-      !selected;
-  });
-  // 新旧图片同时平移，连续点击时排队切换，避免打断动画造成闪现。
-  if (slideState && previousIndex !== nextIndex && !reducedMotion.matches) {
-    const previous = document.getElementById(tabs[previousIndex].getAttribute("aria-controls"));
-    const panel = document.getElementById(tab.getAttribute("aria-controls"));
-    const direction = nextIndex > previousIndex ? -1 : 1;
-    const timing = { duration: 800, easing: "cubic-bezier(0.65, 0, 0.35, 1)" };
-    slideState.sliding = true;
-    previous.hidden = false;
+  // 切换选中状态，滑动时暂时保留旧面板。
+  function activate(index) {
+    if (sliding) {
+      queued = index;
+      return;
+    }
+    if (index === current) return;
+
+    const previous = panels[current];
+    const panel = panels[index];
+    const offset = index > current ? 100 : -100;
+    current = index;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === current));
+      tab.tabIndex = i === current ? 0 : -1;
+    });
+    panel.hidden = false;
+    if (!slide || reducedMotion.matches) {
+      previous.hidden = true;
+      return;
+    }
+
+    sliding = true;
     previous.inert = true;
     previous.setAttribute("aria-hidden", "true");
+    const timing = { duration: 800, easing: "cubic-bezier(0.65, 0, 0.35, 1)" };
     const outgoing = previous.animate(
-      [{ transform: "translateX(0)" }, { transform: `translateX(${direction * 100}%)` }],
+      { transform: ["translateX(0)", `translateX(${-offset}%)`] },
       { ...timing, fill: "forwards" },
     );
     const incoming = panel.animate(
-      [{ transform: `translateX(${-direction * 100}%)` }, { transform: "translateX(0)" }],
+      { transform: [`translateX(${offset}%)`, "translateX(0)"] },
       timing,
     );
-    // 滑动结束后收起旧图，再处理最后一次待切换的选择。
+
+    // 动画结束后隐藏旧面板，再处理等待中的选择。
     incoming.onfinish = () => {
       previous.hidden = true;
       previous.inert = false;
       previous.removeAttribute("aria-hidden");
       outgoing.cancel();
-      slideState.sliding = false;
-      const queued = slideState.queued;
-      slideState.queued = null;
-      if (queued) activateTab(queued.tab, queued.tabs);
+      sliding = false;
+      const next = queued;
+      queued = null;
+      if (next !== null) activate(next);
     };
   }
-}
-document.querySelectorAll("[data-tabs]").forEach((group) => {
-  if (group.hasAttribute("data-slide-tabs")) {
-    slideStates.set(group, { sliding: false, queued: null });
-  }
-  const tabs = [...group.querySelectorAll('[role="tab"]')];
+
+  const nextKey = vertical ? "ArrowDown" : "ArrowRight";
+  const prevKey = vertical ? "ArrowUp" : "ArrowLeft";
   tabs.forEach((tab, index) => {
     // 点击时显示对应面板。
-    tab.addEventListener("click", () => activateTab(tab, tabs));
+    tab.addEventListener("click", () => activate(index));
     // 支持方向键与首尾键浏览标签。
     tab.addEventListener("keydown", (event) => {
-      const vertical =
-        tab.closest('[role="tablist"]').getAttribute("aria-orientation") ===
-        "vertical";
-      const next = vertical ? "ArrowDown" : "ArrowRight";
-      const prev = vertical ? "ArrowUp" : "ArrowLeft";
       let target;
-      if (event.key === next) target = (index + 1) % tabs.length;
-      if (event.key === prev) target = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === nextKey) target = (index + 1) % tabs.length;
+      if (event.key === prevKey) target = (index - 1 + tabs.length) % tabs.length;
       if (event.key === "Home") target = 0;
       if (event.key === "End") target = tabs.length - 1;
       if (target === undefined) return;
       event.preventDefault();
-      activateTab(tabs[target], tabs);
+      activate(target);
       tabs[target].focus();
     });
   });
-});
+}
+document.querySelectorAll("[data-tabs]").forEach(initTabs);
 
 // 只为尚未进入视口的内容添加一次渐入效果。
 const revealObserver = new IntersectionObserver(
@@ -177,8 +174,8 @@ viewer.addEventListener("close", () => {
 });
 
 // 复制论文引用，并在剪贴板不可用时显示真实状态。
-document.querySelector("#copy-citation").addEventListener("click", async () => {
-  const button = document.querySelector("#copy-citation");
+document.querySelector("#copy-citation").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
   const status = document.querySelector("#copy-status");
   try {
     await navigator.clipboard.writeText(

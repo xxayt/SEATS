@@ -37,25 +37,23 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="static/css/index.css?v=20261220d" />
-    <script defer src="static/js/index.js?v=20261012h"></script>
+    <link rel="stylesheet" href="static/css/index.css?v=20261220n" />
+    <script defer src="static/js/index.js?v=20261220n"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="reading-progress" aria-hidden="true"></div>
     <header class="site-header">
-      <a class="brand" href="#" aria-label="SEATS home"
-        ><img
-          src="static/images/logo_woSEATS.png"
-          alt=""
-          width="32"
-          height="32"
-        /><span>SEATS</span></a
-      >
+      <a class="brand" href="#" aria-label="SEATS home">
+        <img src="static/images/logo_woSEATS.png" alt="" width="32" height="32" />
+        <span>SEATS</span>
+      </a>
       <nav aria-label="Main navigation">
-        <a href="#overview">Overview</a><a href="#observations">Observation</a
-        ><a href="#method">Method</a
-        ><a href="#results">Results</a><a href="#citation">Citation</a>
+        <a href="#overview">Overview</a>
+        <a href="#observations">Observation</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
       </nav>
       <div class="header-tools">
         <button
@@ -84,10 +82,11 @@
           </h1>
           <div class="venue">ICLR 2027</div>
           <p class="hero-deck">
-            Progressively reduce visual and audio tokens while preserving text tokens.
+            The stage-adaptive, depth-aware, and modality-flexible
+            <span>token selection strategy for omni-modal LLMs!</span>
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="https://arxiv.org/pdf/2605.20035" target="_blank" rel="noopener">
+            <a class="button" href="https://arxiv.org/pdf/2605.20035" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11zM14 2.5v6h6M8 12h8M8 16h6"/>
               </svg>
@@ -101,7 +100,7 @@
             </a>
             <a class="button" href="https://huggingface.co/collections/xxayt/seats" target="_blank" rel="noopener">
               <img src="static/images/huggingface.svg" width="21" height="20" alt="" />
-              Hugging Face
+              Benchmarks
             </a>
           </div>
         </div>
@@ -237,70 +236,58 @@
         <div class="author-panel">
           <div class="authors">
             <span class="author-block">
-              <a href="https://xxayt.github.io" target="_blank" rel="noopener"
-                >Zijie Xin</a
-              ><sup>1</sup></span
-            >
+              <a href="https://xxayt.github.io" target="_blank" rel="noopener">Zijie Xin</a><sup>1</sup>
+            </span>
             <span class="author-block">
-              <a
-                href="https://yangjie-cv.github.io/"
-                target="_blank"
-                rel="noopener"
-                >Jie Yang</a
-              ><sup>2,*</sup></span
-            >
+              <a href="https://yangjie-cv.github.io/" target="_blank" rel="noopener">Jie Yang</a><sup>2,<svg role="img" aria-label="Corresponding author" width="1em" height=".72em" viewBox="0 0 20 14">
+                <path id="envelope" d="M1 1H19V13H1Z M1 1L10 8L19 1M1 13L8 6M19 13L12 6" fill="none" stroke="currentColor"/>
+                <circle id="seal" cx="10" cy="7" r="2.5" fill="currentColor"/>
+              </svg></sup>
+            </span>
             <span class="author-block">
-              <a
-                href="https://ruixiangzhao.github.io/"
-                target="_blank"
-                rel="noopener"
-                >Ruixiang Zhao</a
-              ><sup>1</sup></span
-            >
-            <span class="author-block"> Tianyi Wang<sup>2</sup></span>
+              <a href="https://ruixiangzhao.github.io/" target="_blank" rel="noopener">Ruixiang Zhao</a><sup>1</sup>
+            </span>
+            <span class="author-block">Tianyi Wang<sup>2</sup></span>
             <span class="author-block">
-              <a
-                href="https://scholar.google.com/citations?user=38dACd4AAAAJ&hl=zh-CN&oi=ao"
-                target="_blank"
-                rel="noopener"
-                >Fengyun Rao</a
-              ><sup>2</sup></span
-            >
-            <span class="author-block"> Jing LYU<sup>2</sup></span>
+              <a href="https://scholar.google.com/citations?user=38dACd4AAAAJ&hl=zh-CN&oi=ao" target="_blank" rel="noopener">Fengyun Rao</a><sup>2</sup>
+            </span>
+            <span class="author-block">Jing LYU<sup>2</sup></span>
             <span class="author-block">
-              <a href="http://lixirong.net" target="_blank" rel="noopener"
-                >Xirong Li</a
-              ><sup>1,*</sup>
+              <a href="http://lixirong.net" target="_blank" rel="noopener">Xirong Li</a><sup>1,<svg role="img" aria-label="Corresponding author" width="1em" height=".72em" viewBox="0 0 20 14">
+                <use href="#envelope"/>
+                <use href="#seal"/>
+              </svg></sup>
             </span>
           </div>
           <div class="affiliations">
-            <span><sup>1</sup> Renmin University of China</span
-            ><span><sup>2</sup> WeChat Vision, Tencent Inc.</span
-            ><span><sup>*</sup> Corresponding authors</span>
+            <span><sup>1</sup> Renmin University of China</span>
+            <span><sup>2</sup> WeChat Vision, Tencent Inc.</span>
           </div>
         </div>
       </section>
+
       <section
         class="metrics shell reveal"
         aria-label="Key results on Qwen2.5-Omni at 10 percent overall TRR"
       >
         <div class="metric">
-          <span class="metric-value">9.3<span>×</span></span
-          ><span>FLOPs reduction</span>
+          <span class="metric-value">9.3<span>×</span></span>
+          <span>FLOPs reduction</span>
         </div>
         <div class="metric">
-          <span class="metric-value">4.9<span>×</span></span
-          ><span>Prefill speedup</span>
+          <span class="metric-value">4.9<span>×</span></span>
+          <span>Prefill speedup</span>
         </div>
         <div class="metric">
-          <span class="metric-value">94.9<span>%</span></span
-          ><span>Performance preserved</span>
+          <span class="metric-value">94.9<span>%</span></span>
+          <span>Performance preserved</span>
         </div>
         <div class="metric">
-          <span class="metric-value">10<span>%</span></span
-          ><span>Overall token retention</span>
+          <span class="metric-value">10<span>%</span></span>
+          <span>Overall token retention</span>
         </div>
       </section>
+
       <section class="overview shell section-space" id="overview">
         <div class="section-heading reveal">
           <span class="eyebrow">1 / Idea</span>
@@ -328,15 +315,16 @@
               <b>4.9x prefill speedup</b>.
             </p>
             <div class="scope">
-              <span>Training-free</span><span>3 omni-modal LLMs</span
-              ><span>6 benchmarks</span>
+              <span>Training-free</span>
+              <span>3 omni-modal LLMs</span>
+              <span>6 benchmarks</span>
             </div>
           </div>
           <div class="abstract-block">
             <details>
               <summary>
-                <span>Read the abstract</span
-                ><span class="details-icon" aria-hidden="true">+</span>
+                <span>Read the abstract</span>
+                <span class="details-icon" aria-hidden="true">+</span>
               </summary>
               <div class="abstract-content">
                 <p>
@@ -355,13 +343,11 @@
                   overall token budget measured by the token retention rate
                   (TRR), SEATS performs top-down token budget allocation in an
                   input-dependent manner.
-                  <b
-                    >Specifically, a larger TRR is used for pre-LLM token
+                  <b>Specifically, a larger TRR is used for pre-LLM token
                     selection, while within the LLM, all tokens are retained in
                     shallow layers, increasingly decreased TRRs are applied in
                     middle layers, and the non-textual tokens are fully removed
-                    in late layers.</b
-                  >
+                    in late layers.</b>
                 </p>
                 <p>
                   Extensive experiments on three representative om-LLMs and six
@@ -396,6 +382,7 @@
           </figure>
         </div>
       </section>
+
       <section class="observation-band" id="observations">
         <div class="shell">
           <div class="section-heading heading-split observation-heading reveal">
@@ -429,9 +416,33 @@
             </div>
             <div class="observation-figure reveal" data-tabs data-slide-tabs>
               <div class="tab-bar compact-tabs observation-tabs" role="tablist" aria-label="Observation datasets">
-                <button role="tab" id="observation-tab-0" aria-controls="observation-0" aria-selected="true" tabindex="0">WorldSense</button>
-                <button role="tab" id="observation-tab-1" aria-controls="observation-1" aria-selected="false" tabindex="-1">Daily-Omni (short videos)</button>
-                <button role="tab" id="observation-tab-2" aria-controls="observation-2" aria-selected="false" tabindex="-1">Video-MME Long (long videos)</button>
+                <button
+                  role="tab"
+                  id="observation-tab-0"
+                  aria-controls="observation-0"
+                  aria-selected="true"
+                  tabindex="0"
+                >
+                  WorldSense
+                </button>
+                <button
+                  role="tab"
+                  id="observation-tab-1"
+                  aria-controls="observation-1"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Daily-Omni (short videos)
+                </button>
+                <button
+                  role="tab"
+                  id="observation-tab-2"
+                  aria-controls="observation-2"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Video-MME Long (long videos)
+                </button>
               </div>
               <div class="observation-panels">
                 <div role="tabpanel" id="observation-0" aria-labelledby="observation-tab-0" tabindex="0">
@@ -463,6 +474,7 @@
           </div>
         </div>
       </section>
+
       <section class="shell section-space" id="method">
         <div class="section-heading heading-split reveal">
           <div>
@@ -492,8 +504,9 @@
                 aria-selected="true"
                 tabindex="0"
               >
-                <span>1</span>Pre-LLM token selection</button
-              ><button
+                <span>1</span>Pre-LLM token selection
+              </button>
+              <button
                 class="stage-tab"
                 role="tab"
                 id="stage-tab-1"
@@ -501,8 +514,9 @@
                 aria-selected="false"
                 tabindex="-1"
               >
-                <span>2</span>Inner-LLM token selection</button
-              ><button
+                <span>2</span>Inner-LLM token selection
+              </button>
+              <button
                 class="stage-tab"
                 role="tab"
                 id="stage-tab-2"
@@ -582,8 +596,9 @@
                 aria-controls="figure-0"
                 aria-selected="true"
               >
-                Method overview</button
-              ><button
+                Method overview
+              </button>
+              <button
                 role="tab"
                 id="figure-tab-1"
                 aria-controls="figure-1"
@@ -654,6 +669,7 @@
           </div>
         </div>
       </section>
+
       <section class="results-band" id="results">
         <div class="shell section-space">
           <div class="section-heading heading-split reveal">
@@ -677,16 +693,18 @@
                   aria-selected="true"
                   tabindex="0"
                 >
-                  Qwen2.5-Omni-7B</button
-                ><button
+                  Qwen2.5-Omni-7B
+                </button>
+                <button
                   role="tab"
                   id="model-tab-1"
                   aria-controls="model-1"
                   aria-selected="false"
                   tabindex="-1"
                 >
-                  OmniVinci-9B</button
-                ><button
+                  OmniVinci-9B
+                </button>
+                <button
                   role="tab"
                   id="model-tab-2"
                   aria-controls="model-2"
@@ -770,6 +788,7 @@
           </div>
         </div>
       </section>
+
       <section
         class="shell citation-section section-space reveal"
         id="citation"
@@ -785,13 +804,14 @@
             href="https://github.com/xxayt/SEATS"
             target="_blank"
             rel="noopener"
-            >Explore the code ↗</a
           >
+            Explore the code ↗
+          </a>
         </div>
         <div class="citation-block">
           <div class="citation-top">
-            <span>BibTeX</span
-            ><button id="copy-citation">
+            <span>BibTeX</span>
+            <button id="copy-citation">
               Copy citation <span aria-hidden="true">⧉</span>
             </button>
           </div>
@@ -804,6 +824,7 @@
           <span id="copy-status" class="sr-only" role="status"></span>
         </div>
       </section>
+
       <section class="shell acknowledgements">
         <span class="eyebrow">Acknowledgements</span>
         <p>
@@ -817,27 +838,14 @@
     <footer class="shell site-footer">
       <div>
         More research
-        <a href="https://rucmm.github.io/MGSV/" target="_blank" rel="noopener"
-          >MGSV ↗</a
-        ><a
-          href="https://ruixiangzhao.github.io/OmniPro/"
-          target="_blank"
-          rel="noopener"
-          >OmniPro ↗</a
-        >
+        <a href="https://rucmm.github.io/MGSV/" target="_blank" rel="noopener">MGSV ↗</a>
+        <a href="https://ruixiangzhao.github.io/OmniPro/" target="_blank" rel="noopener">OmniPro ↗</a>
       </div>
       <p>
         Originally adapted from
-        <a
-          href="https://github.com/eliahuhorwitz/Academic-project-page-template"
-          target="_blank"
-          rel="noopener"
-          >Academic Project Page Template</a
-        >
+        <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>
         and
-        <a href="https://nerfies.github.io" target="_blank" rel="noopener"
-          >Nerfies</a
-        >.
+        <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>.
       </p>
       <a href="#" class="back-top">Back to top ↑</a>
     </footer>
